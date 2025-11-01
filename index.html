@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy 2026 New Year! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Global Styles & Dark, Eye-Catching Moving Background */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: white;
+            overflow: hidden; 
+            position: relative;
+            
+            /* Dark Purple-Blue Moving Background */
+            background: linear-gradient(-45deg, #0f0c29, #301934, #1a1a2e, #0f0c29);
+            background-size: 400% 400%;
+            animation: backgroundMovement 20s ease infinite; 
+        }
+        
+        @keyframes backgroundMovement {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Main Title Styling with Frame --- */
+        #title-frame {
+            background: rgba(0, 0, 0, 0.4); 
+            border: 2px solid #FFD700; 
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            z-index: 10;
+        }
+        
+        #title-container {
+            text-align: center;
+            user-select: none;
+            line-height: 0.9;
+        }
+
+        #happy-word {
+            font-family: 'Lobster', cursive;
+            font-size: 3rem; 
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        #year-word {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5.5rem; 
+            color: #FF4500;
+            text-shadow: 0 0 20px #FF4500, 0 0 40px #FF6347;
+            animation: bounce 1.5s infinite;
+            display: block;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        #new-year-word {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem; 
+            color: #ADFF2F;
+            text-shadow: 0 0 10px rgba(173, 255, 47, 0.7);
+            animation: blink 2s infinite steps(1);
+            display: block;
+            margin-top: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Sender Section */
+        #sender-info {
+            font-size: 1.3rem;
+            margin-top: 25px;
+            text-align: center;
+            color: #ADFF2F;
+            z-index: 10;
+        }
+        #sender-name {
+            font-weight: bold;
+            color: #FF6347;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-right: 5px; 
+        }
+
+        /* Input and Share Section */
+        .input-share-container {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 85%;
+            max-width: 450px;
+            z-index: 10;
+        }
+
+        #name-input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Share Button */
+        #share-button {
+            background-color: #25D366; 
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 15px;
+        }
+
+        #share-button:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        /* Fireworks (z-index adjusted) */
+        .firework { 
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(white, transparent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: explode 1.5s ease-out forwards;
+            z-index: 5; 
+        }
+
+        @keyframes explode {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(3) translate(var(--dx), var(--dy)); }
+        }
+
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background-color: var(--color);
+            border-radius: 50%;
+            bottom: -100px;
+            animation: floatUp var(--duration) infinite ease-in;
+            box-shadow: inset -10px -10px 10px rgba(0, 0, 0, 0.3);
+            left: var(--left);
+            z-index: 5;
+        }
+        .balloon::after { 
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            width: 1px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(5deg); opacity: 0; }
+        }
+
+        /* Party Popper Animation (Confetti Effect) */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--confetti-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: popConfetti var(--duration) ease-out forwards;
+            z-index: 6; 
+        }
+
+        @keyframes popConfetti {
+            0% { transform: scale(0) translateY(0); opacity: 1; }
+            10% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(0.5) translateY(var(--y-end)) translateX(var(--x-end)) rotate(var(--rotate-end)); opacity: 0; }
+        }
+
+        /* Sparkler Animation */
+        .sparkler {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 0 5px white, 0 0 10px yellow, 0 0 15px orange;
+            opacity: 0;
+            animation: sparklerGlow 1.5s ease-in-out infinite alternate;
+            z-index: 7; 
+            pointer-events: none; 
+        }
+
+        @keyframes sparklerGlow {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="title-frame">
+        <div id="title-container">
+            <span id="happy-word">Happy</span>
+            <span id="year-word">2026</span>
+            <span id="new-year-word">New Year!</span>
+        </div>
+    </div>
+
+    <p id="sender-info">
+        <span id="sender-name">आपका नाम</span> की तरफ से 
+    </p>
+
+    <div class="input-share-container">
+        <p>अपना नाम दर्ज करें:</p>
+        <input type="text" id="name-input" placeholder="जैसे: पंकज">
+
+        <button id="share-button" onclick="universalShare()">
+            <i class="fab fa-whatsapp"></i> Wish शेयर करें
+        </button>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('name-input');
+        const senderNameDisplay = document.getElementById('sender-name');
+        const defaultName = "आपका नाम";
+
+        // 1. URL Parameter Check (For incoming wishes)
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('sender');
+            if (senderName) {
+                senderNameDisplay.textContent = decodeURIComponent(senderName);
+                document.querySelector('.input-share-container').style.display = 'block';
+                document.getElementById('name-input').value = ''; 
+            } else {
+                senderNameDisplay.textContent = defaultName;
+            }
+
+            // Initial animations
+            createFireworks(8); // Increased initial fireworks count
+            createBalloons(10);
+            createPartyPoppers(2);
+            createSparklers(15);
+        });
+
+        // 2. Name Input Update
+        nameInput.addEventListener('input', (e) => {
+            senderNameDisplay.textContent = e.target.value.trim() || defaultName;
+        });
+
+        // 3. Universal Share Function (Link visibility fix retained)
+        function universalShare() {
+            const sender = nameInput.value.trim() || defaultName;
+            const encodedSender = encodeURIComponent(sender);
+
+            const baseUrl = window.location.href.split('?')[0];
+            const shareableLink = `${baseUrl}?sender=${encodedSender}`;
+            
+            const messageTitle = `🎊 Happy 2026 New Year! 🥳`;
+            const messageBody = `आपको और आपके परिवार को ${sender} की तरफ से ढेर सारी शुभकामनाएँ! \n\nइस लिंक पर क्लिक करके आप भी विश भेजें 👇`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: messageTitle,
+                    text: `${messageTitle}\n${messageBody}`,
+                    url: shareableLink, 
+                })
+                .then(() => console.log('Successful share'))
+                .catch((error) => {
+                    console.log('Web Share Failed. Falling back to WhatsApp.', error);
+                    fallbackToWhatsApp(messageBody, shareableLink);
+                });
+            } else {
+                fallbackToWhatsApp(messageBody, shareableLink);
+            }
+        }
+        
+        // WhatsApp Fallback function 
+        function fallbackToWhatsApp(messageBody, shareableLink) {
+            const fullMessage = `${messageBody} ${shareableLink}`; 
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(fullMessage)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // 4. Simple Fireworks Generator (Dynamic)
+        function createFireworks(count) {
+            const colors = ['#FFD700', '#FF4500', '#ADFF2F', '#00FFFF', '#FF69B4', '#FFFFFF'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.classList.add('firework');
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.backgroundColor = color;
+                    
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.7; 
+                    firework.style.left = `${x}px`;
+                    firework.style.top = `${y}px`;
+                    
+                    const dx = (Math.random() - 0.5) * 200 + 'px';
+                    const dy = (Math.random() - 0.5) * 200 + 'px';
+                    firework.style.setProperty('--dx', dx);
+                    firework.style.setProperty('--dy', dy);
+                    
+                    document.body.appendChild(firework);
+                    setTimeout(() => firework.remove(), 1500); 
+                }, i * 300); // Reduced delay for faster initial burst
+            }
+        }
+        
+        // Trigger continuous fireworks (Increased frequency and burst size)
+        setInterval(() => createFireworks(5), 2000); // 5 fireworks every 2 seconds
+
+        // 5. Balloon Generator (Dynamic)
+        function createBalloons(count) {
+            const colors = ['#FF4500', '#1E90FF', '#DA70D6', '#3CB371', '#FFD700'];
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.setProperty('--color', color);
+                balloon.style.setProperty('--duration', `${Math.random() * 8 + 6}s`); 
+                balloon.style.setProperty('--left', `${Math.random() * 100}vw`);
+                document.body.appendChild(balloon);
+                
+                setTimeout(() => {
+                    balloon.remove();
+                    createBalloons(1); 
+                }, (parseFloat(balloon.style.getPropertyValue('--duration')) * 1000) - 1000);
+            }
+        }
+
+        // 6. Party Popper (Confetti) Generator (Dynamic)
+        function createPartyPoppers(numPoppers) {
+            const confettiColors = ['#FFD700', '#FF4500', '#ADFF2F', '#00FFFF', '#FF69B4', '#FFFFFF', '#FF1493', '#00BFFF'];
+            for (let p = 0; p < numPoppers; p++) {
+                setTimeout(() => {
+                    const startX = p % 2 === 0 ? window.innerWidth * 0.15 : window.innerWidth * 0.85;
+                    const startY = window.innerHeight * 0.1;
+
+                    for (let i = 0; i < 30; i++) { 
+                        const confetti = document.createElement('div');
+                        confetti.classList.add('confetti');
+                        confetti.style.setProperty('--confetti-color', confettiColors[Math.floor(Math.random() * confettiColors.length)]);
+                        confetti.style.left = `${startX + (Math.random() * 40 - 20)}px`; 
+                        confetti.style.top = `${startY + (Math.random() * 40 - 20)}px`;
+                        confetti.style.setProperty('--duration', `${Math.random() * 2 + 1.5}s`);
+                        confetti.style.setProperty('--y-end', `${Math.random() * window.innerHeight * 0.8 + 100}px`); 
+                        confetti.style.setProperty('--x-end', `${(Math.random() - 0.5) * window.innerWidth * 0.5}px`); 
+                        confetti.style.setProperty('--rotate-end', `${Math.random() * 720}deg`);
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), parseFloat(confetti.style.getPropertyValue('--duration')) * 1000);
+                    }
+                }, p * 1500 + 500); 
+            }
+        }
+
+        // Trigger party poppers again after some time for continuous effect
+        setInterval(() => createPartyPoppers(1), 7000); 
+
+        // 7. Sparkler Generator (Dynamic)
+        function createSparklers(count) {
+            for (let i = 0; i < count; i++) {
+                const sparkler = document.createElement('div');
+                sparkler.classList.add('sparkler');
+                sparkler.style.left = `${Math.random() * 100}vw`;
+                sparkler.style.top = `${Math.random() * 100}vh`;
+                sparkler.style.setProperty('--delay', `${Math.random() * 2}s`); 
+                sparkler.style.animationDelay = sparkler.style.getPropertyValue('--delay');
+                document.body.appendChild(sparkler);
+            }
+        }
+    </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'b727fdf18b2aeb18e9684127a1cb3cef',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/b727fdf18b2aeb18e9684127a1cb3cef/invoke.js"></script>
